@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AI Fashion Recommendation & Virtual Styling System</title>
+
+  <style>
+    /* ==============================
+       RESET
+    ============================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ==============================
+       WELCOME SCREEN
+    ============================== */
+
+    #welcome-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      width: 100vw;
+      height: 100vh;
+
+      background-color: #000000;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      z-index: 9999;
+
+      opacity: 1;
+
+      transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+    }
+
+    /* ==============================
+       BRAND CONTAINER
+    ============================== */
+
+    .brand-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      position: relative;
+
+      text-align: center;
+
+      padding: 20px;
+    }
+
+    /* ==============================
+       PROJECT TITLE
+    ============================== */
+
+    .project-title {
+      font-size: 3.2rem;
+
+      font-weight: 800;
+
+      letter-spacing: 0.12rem;
+
+      line-height: 1.25;
+
+      color: #ffffff;
+
+      text-transform: uppercase;
+
+      max-width: 1000px;
+
+      animation:
+        titleBounce 1s
+        cubic-bezier(0.28, 0.84, 0.42, 1)
+        infinite alternate;
+    }
+
+    /* ==============================
+       SUBTITLE
+    ============================== */
+
+    .project-subtitle {
+      margin-top: 14px;
+
+      font-size: 1.05rem;
+
+      font-weight: 500;
+
+      letter-spacing: 0.15rem;
+
+      color: #d4af37;
+
+      text-transform: uppercase;
+
+      opacity: 0;
+
+      animation: subtitleAppear 1s ease-in-out forwards;
+
+      animation-delay: 0.3s;
+    }
+
+    /* ==============================
+       GOLDEN UNDERLINE
+    ============================== */
+
+    .golden-underline {
+      height: 3px;
+
+      width: 0%;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          #d4af37,
+          #ffd700,
+          #d4af37,
+          transparent
+        );
+
+      box-shadow:
+        0 0 12px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(212, 175, 55, 0.5);
+
+      border-radius: 2px;
+
+      margin-top: 18px;
+
+      opacity: 0;
+
+      animation:
+        goldenSequence 3s
+        ease-in-out
+        forwards;
+    }
+
+    /* ==============================
+       TITLE ANIMATION
+    ============================== */
+
+    @keyframes titleBounce {
+
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-12px);
+      }
+
+    }
+
+    /* ==============================
+       SUBTITLE ANIMATION
+    ============================== */
+
+    @keyframes subtitleAppear {
+
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    /* ==============================
+       GOLDEN LINE ANIMATION
+    ============================== */
+
+    @keyframes goldenSequence {
+
+      0% {
+        width: 0%;
+        opacity: 0;
+      }
+
+      25% {
+        width: 90%;
+        opacity: 1;
+      }
+
+      70% {
+        width: 90%;
+        opacity: 1;
+      }
+
+      95%,
+      100% {
+        width: 0%;
+        opacity: 0;
+      }
+
+    }
+
+    /* ==============================
+       FADE OUT
+    ============================== */
+
+    #welcome-screen.fade-out {
+      opacity: 0;
+
+      visibility: hidden;
+    }
+
+    /* ==============================
+       MOBILE RESPONSIVE
+    ============================== */
+
+    @media (max-width: 768px) {
+
+      .project-title {
+        font-size: 2rem;
+
+        letter-spacing: 0.08rem;
+
+        max-width: 90%;
+      }
+
+      .project-subtitle {
+        font-size: 0.75rem;
+
+        letter-spacing: 0.1rem;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .project-title {
+        font-size: 1.5rem;
+      }
+
+      .project-subtitle {
+        font-size: 0.65rem;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       PROJECT WELCOME / SPLASH SCREEN
+  =========================================== -->
+
+  <div id="welcome-screen">
+
+    <div class="brand-container">
+
+      <h1 class="project-title">
+        AI-POWERED INTELLIGENT FASHION<br />
+        RECOMMENDATION & VIRTUAL STYLING SYSTEM
+      </h1>
+
+      <div class="project-subtitle">
+        Smart Fashion • Artificial Intelligence • Virtual Styling
+      </div>
+
+      <div class="golden-underline"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================
+       REACT ROOT
+  =========================================== -->
+
+  <div id="root"></div>
+
+
+  <!-- ==========================================
+       HIDE SPLASH SCREEN AFTER 3 SECONDS
+  =========================================== -->
+
+  <script>
+
+    window.addEventListener('DOMContentLoaded', () => {
+
+      setTimeout(() => {
+
+        const welcomeScreen =
+          document.getElementById('welcome-screen');
+
+        if (welcomeScreen) {
+
+          welcomeScreen.classList.add('fade-out');
+
+        }
+
+      }, 3000);
+
+    });
+
+  </script>
+
+
+  <!-- ==========================================
+       REACT ENTRY POINT
+  =========================================== -->
+
+  <script
+    type="module"
+    src="/src/main.jsx">
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+flask
+flask-cors
+flask-mysqldb
+python-dotenv
+requests
+certifi
+numpy
+pandas
+scikit-learn
+joblib
+Pillow
+opencv-python
+mediapipe
+gradio_client
+werkzeug
